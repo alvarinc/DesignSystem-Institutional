@@ -100,9 +100,22 @@ jobs:
 
       # Build React + Vite
       - name: Build application
-        run: npm run build
         env:
           RELEASE_VERSION: ${{ steps.check.outputs.tag }}
+        run: |
+          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
+
+          # GitHub user/organization pages use root path
+          if [[ "$REPOSITORY_NAME" == *.github.io ]]; then
+            BASE_PATH="/"
+          else
+            BASE_PATH="/${REPOSITORY_NAME}/"
+          fi
+
+          echo "Building with Vite base: $BASE_PATH"
+
+          npx tsc -b
+          npx vite build --base "$BASE_PATH"
 
       # Configure GitHub Pages
       - name: Setup GitHub Pages
@@ -126,6 +139,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Publish deployment summary
+      - name: Publish deployment summary
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          RELEASE_VERSION: ${{ steps.check.outputs.tag }}
+          BRANCH_NAME: ${{ steps.check.outputs.branch }}
+        run: |
+          {
+            echo "# 🚀 Deployment successful"
+            echo ""
+            echo "| Property | Value |"
+            echo "|---|---|"
+            echo "| Version | \`$RELEASE_VERSION\` |"
+            echo "| Branch | \`$BRANCH_NAME\` |"
+            echo "| Environment | GitHub Pages |"
+            echo ""
+            echo "## 🌐 Application"
+            echo ""
+            echo "[**Open GitHub Pages →**]($PAGE_URL)"
+            echo ""
+            echo "$PAGE_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # Create GitHub Release
       - name: Create GitHub Release
