@@ -127,7 +127,8 @@ function App() {
           {page === "patterns" && <Patterns />}
           {page === "developer" && <Developer notify={notify} activeTab={activeTab} setActiveTab={setActiveTab}/>}
           {page === "finance" && <Finance />}
-          {page === "gaming" && <Gaming />}\n          {page === "instagram" && <Instagram />}
+          {page === "gaming" && <Gaming />}
+          {page === "instagram" && <Instagram />}
           {page === "guidelines" && <Guidelines />}
         </div>
         <footer className="footer"><span>INSTITUTIONAL DIGITAL SYSTEM</span><span>Design with precision. Build with consistency.</span><span>© 2026</span></footer>
@@ -156,6 +157,7 @@ function Overview({ navigate }: { navigate: (id: PageKey) => void }) {
         <div className="graphic-node node-a"><Code2 size={17}/><span>Developer</span></div>
         <div className="graphic-node node-b"><WalletCards size={17}/><span>Finance</span></div>
         <div className="graphic-node node-c"><Gamepad2 size={17}/><span>Gaming</span></div>
+        <div className="graphic-node node-d"><Camera size={17}/><span>Instagram</span></div>
       </div>
       <div className="hero-index">01 — 03</div>
     </div>
@@ -166,7 +168,8 @@ function Overview({ navigate }: { navigate: (id: PageKey) => void }) {
     <div className="experience-grid">
       <ExperienceCard icon={<Code2 size={19}/>} index="01" title="Developer portal" label="PRIMARY EXPERIENCE" desc="API discovery, documentation, credentials, usage analytics and integration workflows." tags={["API reference","Developer tools","Usage"]} onClick={() => navigate("developer")} tone="navy"/>
       <ExperienceCard icon={<WalletCards size={19}/>} index="02" title="Finance" label="REFERENCE EXPERIENCE" desc="Market data, portfolio visibility, transaction records and analytical workspaces." tags={["Markets","Portfolio","Data tables"]} onClick={() => navigate("finance")} tone="green"/>
-      <ExperienceCard icon={<Gamepad2 size={19}/>} index="03" title="Gaming" label="REFERENCE EXPERIENCE" desc="Player profiles, rankings, performance metrics and progression systems." tags={["Player data","Leaderboards","Stats"]} onClick={() => navigate("gaming")} tone="beige"/>\n      <ExperienceCard icon={<Camera size={19}/>} index="04" title="Instagram" label="CREATOR EXPERIENCE" desc="Content planning, publishing workflows, audience insights and post performance." tags={["Publishing","Audience","Insights"]} onClick={() => navigate("instagram")} tone="navy"/>
+      <ExperienceCard icon={<Gamepad2 size={19}/>} index="03" title="Gaming" label="REFERENCE EXPERIENCE" desc="Player profiles, rankings, performance metrics and progression systems." tags={["Player data","Leaderboards","Stats"]} onClick={() => navigate("gaming")} tone="beige"/>
+      <ExperienceCard icon={<Camera size={19}/>} index="04" title="Instagram" label="CREATOR EXPERIENCE" desc="Content planning, publishing workflows, audience insights and post performance." tags={["Publishing","Audience","Insights"]} onClick={() => navigate("instagram")} tone="navy"/>
     </div>
     <SectionTitle kicker="DESIGN PRINCIPLES" title="Institutional by nature. Digital by design."/>
     <div className="principle-grid">
@@ -336,19 +339,20 @@ function Instagram() {
     </div>
     <SectionTitle kicker="CONTENT MANAGEMENT" title="Recent content" desc="Review publishing status and compare post-level performance." action={<div className="segmented">{["Published","Scheduled"].map(t=><button key={t} className={contentTab===t?"active":""} onClick={()=>setContentTab(t)}>{t}</button>)}</div>}/>
     <div className="content-grid">{(contentTab==="Published"?posts:posts.slice(0,2).map((p,i)=>({...p,type:"SCHEDULED",date:i===0?"Today · 18:30":"Tomorrow · 12:00"}))).map(p=><div className="content-post" key={p.title}><div className={`post-art ${p.tone}`}><span>{p.type}</span><strong>{p.title}</strong></div><div className="post-meta"><strong>{p.title}</strong><small>{p.date}</small><div><span><Activity size={12}/>{p.reach} reach</span><span>{p.engagement} engagement</span></div></div></div>)}</div>
-    <div className="demo-disclaimer"><CircleHelp size={14}/> Illustrative creator account, audience metrics and content records. No Instagram account is connected.</div>\n    <SectionTitle kicker="VISUAL CONTENT / PROFILE GRID" title="The visual feed" desc="A dense, edge-to-edge gallery inspired by Instagram’s three-column profile layout."/>
+    <div className="demo-disclaimer"><CircleHelp size={14}/> Illustrative creator account, audience metrics and content records. No Instagram account is connected.</div>
+    <SectionTitle kicker="VISUAL CONTENT / PROFILE GRID" title="The visual feed" desc="A dense, edge-to-edge gallery inspired by Instagram’s three-column profile layout."/>
     <div className="instagram-gallery" aria-label="Gallery of nine visual posts">
       {[
-        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85","Interior still life"],
-        ["https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85","Fashion editorial"],
-        ["https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85","Floral composition"],
-        ["https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=85","Architectural detail"],
-        ["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85","Landscape study"],
-        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85&sat=-35","Material study"],
-        ["https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85","Creative process"],
-        ["https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85","Object styling"],
-        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85&hue=25","Studio atmosphere"]
-      ].map(([src,alt],i)=><div className="instagram-gallery-item" key={alt+i}><img src={src} alt={alt} loading="lazy"/><div className="gallery-hover"><strong>{alt}</strong><span>♡ {["2,481","1,906","3,214","1,248","4,802","1,672","2,094","3,108","1,856"][i]}</span></div></div>)}
+        ["photo-1494438639946-1ebd1d20bf85.jpg","Interior still life"],
+        ["photo-1490481651871-ab68de25d43d.jpg","Fashion editorial"],
+        ["photo-1490750967868-88aa4486c946.jpg","Floral composition"],
+        ["photo-1490312278390-ab64016e0aa9.jpg","Architectural detail"],
+        ["photo-1500530855697-b586d89ba3ee.jpg","Landscape study"],
+        ["photo-1494438639946-1ebd1d20bf85.jpg","Material study"],
+        ["photo-1513364776144-60967b0f800f.jpg","Creative process"],
+        ["photo-1513519245088-0e12902e5a38.jpg","Object styling"],
+        ["photo-1494438639946-1ebd1d20bf85.jpg","Studio atmosphere"]
+      ].map(([src,alt],i)=><div className="instagram-gallery-item" key={alt+i}><img src={`${import.meta.env.BASE_URL}assets/images/${src}`} alt={alt} loading="lazy"/><div className="gallery-hover"><strong>{alt}</strong><span>♡ {["2,481","1,906","3,214","1,248","4,802","1,672","2,094","3,108","1,856"][i]}</span></div></div>)}
     </div>
     <div className="gallery-caption"><span>3 × 3 PROFILE GRID</span><span>9 POSTS · VISUAL-FIRST DENSITY</span></div>
 
