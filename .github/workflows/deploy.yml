@@ -1,6 +1,6 @@
-name: ✨ Create Release
+name: ✨ Create Release & Deploy
 
-run-name: Deploy ${{ inputs.releaseVersion }} from branch ${{ inputs.branchName }}
+run-name: Create Release & Deploy ${{ inputs.releaseVersion }} from branch ${{ inputs.branchName }}
 
 on:
   workflow_dispatch:
