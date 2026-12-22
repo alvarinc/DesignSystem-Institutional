@@ -1,6 +1,6 @@
-name: ✨ Create and Deploy Release
+name: ✨ Create Release
 
-run-name: Create and Deploy ${{ inputs.releaseVersion }} from branch ${{ inputs.branchName }}
+run-name: Deploy ${{ inputs.releaseVersion }} from branch ${{ inputs.branchName }}
 
 on:
   workflow_dispatch:
@@ -34,13 +34,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # Checkout
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: refs/heads/${{ inputs.branchName }}
-          fetch-depth: 0
-
       # Validate inputs
       - name: Check release version
         id: check
@@ -61,6 +54,28 @@ jobs:
 
           echo "tag=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
           echo "branch=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
+
+      # Initialize SHA-256 repository
+      - name: Checkout (SHA-256)
+        env:
+          BRANCH_NAME: ${{ steps.check.outputs.branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git --version
+
+          git init --object-format=sha256
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add origin \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          git fetch --no-tags origin \
+            "+refs/heads/${BRANCH_NAME}:refs/remotes/origin/${BRANCH_NAME}"
+
+          git checkout -B "$BRANCH_NAME" \
+            "refs/remotes/origin/$BRANCH_NAME"
 
       # Check existing tag
       - name: Check if release tag already exists
