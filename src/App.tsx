@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowDown, ArrowLeftRight, ArrowUpRight, BarChart3, BookOpen,
+  Activity, ArrowDown, ArrowLeftRight, ArrowUpRight, BarChart3, BookOpen, Camera,
   Box, Braces, Check, ChevronDown, ChevronRight, CircleHelp, Code2,
   Command, Copy, CreditCard, Database, Download, FileCode2, Gamepad2,
   Gauge, Grid2X2, Layers3, LayoutDashboard, LifeBuoy, Menu, Moon,
@@ -8,13 +8,13 @@ import {
   Terminal, Users, WalletCards, X, Zap
 } from "lucide-react";
 
-type PageKey = "overview" | "foundations" | "components" | "patterns" | "developer" | "finance" | "gaming" | "guidelines";
+type PageKey = "overview" | "foundations" | "components" | "patterns" | "developer" | "finance" | "gaming" | "instagram" | "guidelines";
 type Theme = "light" | "dark";
 
 const navGroups = [
   { title: "GETTING STARTED", items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }, { id: "foundations", label: "Foundations", icon: Layers3 }] },
   { title: "LIBRARY", items: [{ id: "components", label: "Components", icon: Grid2X2 }, { id: "patterns", label: "Patterns", icon: Box }] },
-  { title: "EXPERIENCES", items: [{ id: "developer", label: "Developer portal", icon: Code2 }, { id: "finance", label: "Finance", icon: WalletCards }, { id: "gaming", label: "Gaming", icon: Gamepad2 }] },
+  { title: "EXPERIENCES", items: [{ id: "developer", label: "Developer portal", icon: Code2 }, { id: "finance", label: "Finance", icon: WalletCards }, { id: "gaming", label: "Gaming", icon: Gamepad2 }, { id: "instagram", label: "Instagram", icon: Camera }] },
   { title: "RESOURCES", items: [{ id: "guidelines", label: "Guidelines", icon: BookOpen }] }
 ] as const;
 
@@ -26,6 +26,7 @@ const pageTitles: Record<PageKey, { title: string; subtitle: string; eyebrow: st
   developer: { title: "Developer portal", subtitle: "A reference experience for APIs, integrations and technical workflows.", eyebrow: "EXPERIENCES / DEVELOPER" },
   finance: { title: "Finance experience", subtitle: "Precision interfaces for markets, portfolios and transaction workflows.", eyebrow: "EXPERIENCES / FINANCE" },
   gaming: { title: "Gaming experience", subtitle: "A premium competitive environment built on the same design foundations.", eyebrow: "EXPERIENCES / GAMING" },
+  instagram: { title: "Instagram experience", subtitle: "A creator workspace for publishing, audience insights and content performance.", eyebrow: "EXPERIENCES / SOCIAL" },
   guidelines: { title: "Usage guidelines", subtitle: "Principles for consistent, accessible and maintainable product interfaces.", eyebrow: "RESOURCES / GUIDELINES" }
 };
 
@@ -126,7 +127,7 @@ function App() {
           {page === "patterns" && <Patterns />}
           {page === "developer" && <Developer notify={notify} activeTab={activeTab} setActiveTab={setActiveTab}/>}
           {page === "finance" && <Finance />}
-          {page === "gaming" && <Gaming />}
+          {page === "gaming" && <Gaming />}\n          {page === "instagram" && <Instagram />}
           {page === "guidelines" && <Guidelines />}
         </div>
         <footer className="footer"><span>INSTITUTIONAL DIGITAL SYSTEM</span><span>Design with precision. Build with consistency.</span><span>© 2026</span></footer>
@@ -145,8 +146,8 @@ function Overview({ navigate }: { navigate: (id: PageKey) => void }) {
     <div className="hero-panel">
       <div className="hero-copy">
         <div className="hero-label"><Sparkles size={14}/> THE SHARED DESIGN LANGUAGE</div>
-        <h2>One system.<br/><em>Three experiences.</em></h2>
-        <p>Institutional Digital brings structure, clarity and precision to every product surface — from API platforms to financial workspaces and premium gaming environments.</p>
+        <h2>One system.<br/><em>Four experiences.</em></h2>
+        <p>Institutional Digital brings structure, clarity and precision to every product surface — from API platforms to financial workspaces, gaming environments and creator tools.</p>
         <div className="hero-actions"><button className="btn btn-beige" onClick={() => navigate("components")}>Explore components <ArrowUpRight size={15}/></button><button className="btn btn-outline-light" onClick={() => navigate("foundations")}>View foundations</button></div>
       </div>
       <div className="hero-graphic">
@@ -159,13 +160,13 @@ function Overview({ navigate }: { navigate: (id: PageKey) => void }) {
       <div className="hero-index">01 — 03</div>
     </div>
     <div className="stat-strip">
-      <div><strong>03</strong><span>Experience domains</span></div><div><strong>24<span>+</span></strong><span>Core UI components planned</span></div><div><strong>02</strong><span>Color themes</span></div><div><strong>04px</strong><span>Base spacing unit</span></div>
+      <div><strong>04</strong><span>Experience domains</span></div><div><strong>24<span>+</span></strong><span>Core UI components planned</span></div><div><strong>02</strong><span>Color themes</span></div><div><strong>04px</strong><span>Base spacing unit</span></div>
     </div>
     <SectionTitle kicker="SYSTEM ARCHITECTURE" title="A consistent foundation, purpose-built experiences" desc="Shared primitives and components keep every interface coherent. Domain-specific patterns give each product its own utility."/>
     <div className="experience-grid">
       <ExperienceCard icon={<Code2 size={19}/>} index="01" title="Developer portal" label="PRIMARY EXPERIENCE" desc="API discovery, documentation, credentials, usage analytics and integration workflows." tags={["API reference","Developer tools","Usage"]} onClick={() => navigate("developer")} tone="navy"/>
       <ExperienceCard icon={<WalletCards size={19}/>} index="02" title="Finance" label="REFERENCE EXPERIENCE" desc="Market data, portfolio visibility, transaction records and analytical workspaces." tags={["Markets","Portfolio","Data tables"]} onClick={() => navigate("finance")} tone="green"/>
-      <ExperienceCard icon={<Gamepad2 size={19}/>} index="03" title="Gaming" label="REFERENCE EXPERIENCE" desc="Player profiles, rankings, performance metrics and progression systems." tags={["Player data","Leaderboards","Stats"]} onClick={() => navigate("gaming")} tone="beige"/>
+      <ExperienceCard icon={<Gamepad2 size={19}/>} index="03" title="Gaming" label="REFERENCE EXPERIENCE" desc="Player profiles, rankings, performance metrics and progression systems." tags={["Player data","Leaderboards","Stats"]} onClick={() => navigate("gaming")} tone="beige"/>\n      <ExperienceCard icon={<Camera size={19}/>} index="04" title="Instagram" label="CREATOR EXPERIENCE" desc="Content planning, publishing workflows, audience insights and post performance." tags={["Publishing","Audience","Insights"]} onClick={() => navigate("instagram")} tone="navy"/>
     </div>
     <SectionTitle kicker="DESIGN PRINCIPLES" title="Institutional by nature. Digital by design."/>
     <div className="principle-grid">
@@ -302,6 +303,55 @@ function Gaming() {
     <SectionTitle kicker="MATCH ANALYTICS" title="Recent performance"/>
     <div className="activity-table"><div className="activity-row game-header"><span>MODE</span><span>RESULT</span><span>K / D / A</span><span>RATING</span></div>{[{mode:"Ranked · Control",map:"Sector 09",result:"Victory",kda:"24 / 8 / 12",rating:"+28"},{mode:"Ranked · Elimination",map:"The Foundry",result:"Victory",kda:"18 / 6 / 4",rating:"+22"},{mode:"Ranked · Control",map:"Meridian",result:"Defeat",kda:"14 / 11 / 7",rating:"−12"}].map(r=><div className="activity-row game-row" key={r.map}><div><strong>{r.mode}</strong><small>{r.map}</small></div><span className={`badge ${r.result==="Victory"?"badge-success":"badge-danger"}`}>{r.result}</span><code>{r.kda}</code><span className={r.rating.startsWith("+")?"positive":"negative"}>{r.rating}</span></div>)}</div>
     <div className="demo-disclaimer"><CircleHelp size={14}/> Fictional player profiles, rankings and match statistics. No game service is connected.</div>
+  </>;
+}
+
+function Instagram() {
+  const [contentTab,setContentTab] = useState("Published");
+  const [range,setRange] = useState("30D");
+  const posts = [
+    {type:"REEL",title:"Studio notes · 00:24",reach:"24.8K",engagement:"8.6%",date:"Today · 09:14",tone:"post-one"},
+    {type:"CAROUSEL",title:"A study in material",reach:"18.2K",engagement:"6.2%",date:"Yesterday · 17:40",tone:"post-two"},
+    {type:"PHOTO",title:"Objects & light",reach:"12.6K",engagement:"5.9%",date:"Dec 18 · 12:05",tone:"post-three"},
+    {type:"REEL",title:"Process / chapter 04",reach:"31.4K",engagement:"9.1%",date:"Dec 16 · 18:22",tone:"post-four"}
+  ];
+  return <>
+    <div className="experience-banner instagram-banner">
+      <div><div className="hero-label"><Camera size={14}/> CREATOR STUDIO</div><h2>Make it matter.<br/><em>Measure what moves.</em></h2><p>A social publishing workspace bringing content operations, community signals and performance insights into one clear view.</p></div>
+      <div className="creator-profile"><div className="creator-avatar">ST</div><div className="creator-details"><span>CREATOR ACCOUNT</span><strong>@studio.objects</strong><small>Design · Visual culture · 128 posts</small></div><span className="creator-verified"><Check size={13}/></span></div>
+    </div>
+    <div className="dev-metrics">
+      <Metric label="FOLLOWERS" value="48.2K" change="+8.4% this month"/>
+      <Metric label="REACH" value="186.4K" change="+12.8% vs prior period"/>
+      <Metric label="ENGAGEMENT RATE" value="6.8%" change="+0.6 pts"/>
+      <Metric label="CONTENT PUBLISHED" value="24" change="This month"/>
+    </div>
+    <div className="instagram-layout">
+      <div className="panel creator-performance">
+        <div className="panel-heading"><div><span className="section-kicker">ACCOUNT PERFORMANCE</span><h3>Audience growth</h3></div><div className="segmented">{["7D","30D","90D"].map(p=><button key={p} className={range===p?"active":""} onClick={()=>setRange(p)}>{p}</button>)}</div></div>
+        <div className="chart-value"><strong>+3,742</strong><span className="positive">↗ 8.4%</span></div>
+        <div className="audience-chart"><div className="audience-y"><span>50K</span><span>45K</span><span>40K</span><span>35K</span></div><svg viewBox="0 0 720 190" preserveAspectRatio="none" role="img" aria-label="Illustrative audience growth chart"><path className="audience-fill" d="M0 158 C45 150 62 151 100 139 S158 143 190 120 S245 128 280 106 S335 113 370 91 S425 99 460 72 S520 84 555 55 S620 61 660 33 S690 38 720 18 L720 190 L0 190Z"/><path className="audience-line" d="M0 158 C45 150 62 151 100 139 S158 143 190 120 S245 128 280 106 S335 113 370 91 S425 99 460 72 S520 84 555 55 S620 61 660 33 S690 38 720 18"/></svg><div className="chart-xlabels"><span>01</span><span>07</span><span>14</span><span>21</span><span>30</span></div></div>
+      </div>
+      <div className="panel audience-panel"><div className="panel-heading"><div><span className="section-kicker">COMMUNITY</span><h3>Audience snapshot</h3></div><Users size={17}/></div><div className="audience-total"><strong>48,216</strong><span>Total followers</span></div><div className="audience-split"><div><span>Top location</span><strong>Berlin, DE</strong></div><div><span>Most active</span><strong>18:00–21:00</strong></div><div><span>Core age group</span><strong>25–34</strong></div></div><div className="audience-note">Audience insights are illustrative and intended to demonstrate the interface pattern.</div></div>
+    </div>
+    <SectionTitle kicker="CONTENT MANAGEMENT" title="Recent content" desc="Review publishing status and compare post-level performance." action={<div className="segmented">{["Published","Scheduled"].map(t=><button key={t} className={contentTab===t?"active":""} onClick={()=>setContentTab(t)}>{t}</button>)}</div>}/>
+    <div className="content-grid">{(contentTab==="Published"?posts:posts.slice(0,2).map((p,i)=>({...p,type:"SCHEDULED",date:i===0?"Today · 18:30":"Tomorrow · 12:00"}))).map(p=><div className="content-post" key={p.title}><div className={`post-art ${p.tone}`}><span>{p.type}</span><strong>{p.title}</strong></div><div className="post-meta"><strong>{p.title}</strong><small>{p.date}</small><div><span><Activity size={12}/>{p.reach} reach</span><span>{p.engagement} engagement</span></div></div></div>)}</div>
+    <div className="demo-disclaimer"><CircleHelp size={14}/> Illustrative creator account, audience metrics and content records. No Instagram account is connected.</div>\n    <SectionTitle kicker="VISUAL CONTENT / PROFILE GRID" title="The visual feed" desc="A dense, edge-to-edge gallery inspired by Instagram’s three-column profile layout."/>
+    <div className="instagram-gallery" aria-label="Gallery of nine visual posts">
+      {[
+        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85","Interior still life"],
+        ["https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85","Fashion editorial"],
+        ["https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85","Floral composition"],
+        ["https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=85","Architectural detail"],
+        ["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85","Landscape study"],
+        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85&sat=-35","Material study"],
+        ["https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85","Creative process"],
+        ["https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85","Object styling"],
+        ["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85&hue=25","Studio atmosphere"]
+      ].map(([src,alt],i)=><div className="instagram-gallery-item" key={alt+i}><img src={src} alt={alt} loading="lazy"/><div className="gallery-hover"><strong>{alt}</strong><span>♡ {["2,481","1,906","3,214","1,248","4,802","1,672","2,094","3,108","1,856"][i]}</span></div></div>)}
+    </div>
+    <div className="gallery-caption"><span>3 × 3 PROFILE GRID</span><span>9 POSTS · VISUAL-FIRST DENSITY</span></div>
+
   </>;
 }
 
