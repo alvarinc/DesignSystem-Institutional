@@ -2,6 +2,8 @@
 
 A local React 19 + TypeScript + Vite reference website for the Institutional Digital design system.
 
+Open [Demo webapp](https://alvarinc.github.io/DesignSystem-Institutional/)
+
 Developer portal experience
 
 ![Developer portal experience](docs/experience-01.png)
